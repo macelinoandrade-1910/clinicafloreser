@@ -140,3 +140,30 @@ if (contactForm) {
         }
     });
 }
+
+// Rastreamento granular de cliques no WhatsApp (GTM / GA4)
+document.addEventListener('DOMContentLoaded', () => {
+    window.dataLayer = window.dataLayer || [];
+
+    document.querySelectorAll('a[href*="wa.me"]').forEach((link) => {
+        link.addEventListener('click', () => {
+            const location = link.getAttribute('data-cta-location') || 'untagged_link';
+            window.dataLayer.push({
+                event: 'whatsapp_click_detail',
+                button_location: location,
+                page_path: window.location.pathname
+            });
+        });
+    });
+
+    const contactForm = document.getElementById('contactForm');
+    if (contactForm) {
+        contactForm.addEventListener('submit', () => {
+            window.dataLayer.push({
+                event: 'whatsapp_click_detail',
+                button_location: 'contact_form_submit',
+                page_path: window.location.pathname
+            });
+        });
+    }
+});
